@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RIVAL é uma plataforma gamer para desafiar jogadores, acompanhar estatísticas, competir em jogos e subir no ranking.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0914">
+<meta name="application-name" content="RIVAL">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RIVAL">
+<meta property="og:title" content="RIVAL — Desafie jogadores e prove sua habilidade">
+<meta property="og:description" content="Entre na competição, enfrente jogadores e conquiste seu lugar no ranking do RIVAL.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RIVAL — Plataforma gamer">
+<meta name="twitter:description" content="Desafie jogadores, acompanhe suas estatísticas e prove sua habilidade no RIVAL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0914'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23b56cff'%3ER%3C/text%3E%3C/svg%3E">
+<title>RIVAL — Plataforma Gamer | Desafios, Jogos e Ranking</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RIVAL",
+  "description": "Plataforma gamer para desafiar jogadores, acompanhar estatísticas e competir.",
+  "inLanguage": ["pt-BR", "en", "es", "fr", "de"]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0914;color:white;font-family:Arial,sans-serif}
+header{background:#120e20;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #352052}
+.logo{font-size:28px;font-weight:900;color:#b56cff;letter-spacing:3px}
+nav,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#bd85ff}
+button,select{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
+button{background:#984cff;color:white}
+button:hover{background:#7929db}
+select{background:#21172e;color:white;border:1px solid #633c89}
+main{max-width:1200px;margin:auto;padding:35px 5%}
+.hero{padding:55px 30px;background:linear-gradient(120deg,#30134d,#111020);border:1px solid #493064;border-radius:18px}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+.hero p,.card p{color:#c9bfd5;line-height:1.6}
+section{margin-top:40px}
+h2{color:#bd85ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#171222;border:1px solid #35234c;border-radius:13px;padding:20px}
+.stat{font-size:29px;color:#bd85ff;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:#000c;justify-content:center;align-items:center;padding:15px;z-index:10}
+.modal-content{background:#171222;border:1px solid #633c89;padding:25px;border-radius:15px;width:100%;max-width:450px;max-height:90vh;overflow:auto}
+.close{float:right;background:#35234c}
+input,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#0c0913;color:white;border:1px solid #514064;border-radius:7px}
+label{color:#ddd;font-size:14px}
+textarea{resize:vertical}
+.avatar{width:105px;height:105px;border-radius:50%;object-fit:cover;background:#35234c;border:3px solid #a85cff}
+.profile-top{text-align:center}
+.hidden{display:none!important}
+small{color:#aaa}
+footer{text-align:center;padding:35px;color:#777}
+.actions button{white-space:nowrap}
+
+/* DUELOS */
+.duel-section{margin-top:45px}
+.duel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.duel-panel{background:#171222;border:1px solid #35234c;border-radius:13px;padding:20px;min-width:0}
+.duel-panel h3{color:#bd85ff;margin-top:0}
+.duel-form{display:grid;gap:12px}
+.duel-form select{width:100%;margin-top:7px}
+.duel-item{background:#21172e;border:1px solid #493064;border-radius:10px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.duel-item strong{color:#fff;font-size:14px}
+.duel-item p{font-size:12px;color:#bcb1cb;line-height:1.5}
+.duel-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.duel-actions button{font-size:12px;padding:9px 11px}
+.duel-empty{color:#aaa;font-size:13px;padding:10px 0}
+.duel-tag{display:inline-block;background:#35234c;color:#d9baff;padding:5px 9px;border-radius:7px;font-size:11px;margin-bottom:8px}
+.duel-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.duel-stat{background:#21172e;padding:13px;border-radius:9px;text-align:center}
+.duel-stat b{display:block;color:#bd85ff;font-size:23px;margin-bottom:5px}
+.duel-stat small{font-size:11px}
+.duel-note{font-size:11px;color:#999;line-height:1.5}
+.duel-result{color:#bd85ff;font-weight:bold}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center;width:100%}
+ .actions{justify-content:center}
+ main{padding:25px 15px}
+ .hero{padding:35px 20px}
+ .duel-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo" aria-label="RIVAL — Plataforma gamer">RIVAL</div>
+
+ <nav>
+  <a href="#home" data-i18n="home">Início</a>
+  <a href="#games" data-i18n="games">Jogos</a>
+  <a href="#ranking" data-i18n="ranking">Ranking</a>
+  <a href="#tournaments" data-i18n="tournaments">Torneios</a>
+  <a href="#duelsSection" data-i18n="duelNav">Duelos</a>
+ </nav>
+
+ <div class="actions">
+  <select id="languageSelect" aria-label="Language">
+   <option value="pt">🇧🇷 Português</option>
+   <option value="en">🇺🇸 English</option>
+   <option value="es">🇪🇸 Español</option>
+   <option value="fr">🇫🇷 Français</option>
+   <option value="de">🇩🇪 Deutsch</option>
+  </select>
+
+  <button id="loginBtn" data-action="login" data-i18n="login">Entrar</button>
+  <button id="registerBtn" data-action="register" data-i18n="register">Cadastrar</button>
+  <button id="profileBtn" class="hidden" data-action="profile" data-i18n="profile">Meu perfil</button>
+ </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+ <h1 data-i18n="hero">PROVE YOUR SKILL.</h1>
+ <p data-i18n="description">Entre na competição, enfrente jogadores e conquiste seu lugar no ranking.</p>
+ <button data-action="register" data-i18n="start">COMEÇAR AGORA</button>
+</div>
+
+<section id="games">
+ <h2 data-i18n="games">JOGOS</h2>
+
+ <div class="grid">
+  <div class="card">
+   <h3>♟ Chess Clash</h3>
+   <p data-i18n="chessDescription">Desafie jogadores no xadrez.</p>
+   <button data-action="play" data-game="Chess Clash" data-i18n="play">Jogar</button>
+  </div>
+
+  <div class="card">
+   <h3>⚡ Neon Rush</h3>
+   <p data-i18n="neonDescription">Teste sua velocidade e habilidade.</p>
+   <button data-action="play" data-game="Neon Rush" data-i18n="play">Jogar</button>
+  </div>
+
+  <div class="card">
+   <h3>🧠 Mind Arena</h3>
+   <p data-i18n="mindDescription">Mostre sua inteligência.</p>
+   <button data-action="play" data-game="Mind Arena" data-i18n="play">Jogar</button>
+  </div>
+ </div>
+</section>
+
+<section id="ranking">
+ <h2 data-i18n="ranking">RANKING</h2>
+ <div class="card">
+  <p>🥇 Player404 — 2.450 XP</p>
+  <p>🥈 Shadow — 2.100 XP</p>
+  <p>🥉 Night — 1.850 XP</p>
+  <small data-i18n="demoRanking">Ranking demonstrativo.</small>
+ </div>
+</section>
+
+<section id="tournaments">
+ <h2 data-i18n="tournaments">TORNEIOS</h2>
+
+ <div class="grid">
+  <div class="card">
+   <h3>🏆 RIVAL OPEN</h3>
+   <p data-i18n="openDescription">Competição aberta para todos.</p>
+   <button data-action="coming-soon" data-i18n="participate">Participar</button>
+  </div>
+
+  <div class="card">
+   <h3>⚔️ DUEL ARENA</h3>
+   <p data-i18n="duelDescription">Desafios individuais.</p>
+   <button data-action="coming-soon" data-i18n="participate">Participar</button>
+  </div>
+ </div>
+</section>
+
+<!-- SISTEMA DE DUELOS -->
+
+<section class="duel-section" id="duelsSection">
+
+ <h2 data-i18n="duelTitle">⚔️ ARENA DE DUELOS</h2>
+ <p style="color:#aaa" data-i18n="duelSubtitle">Desafie outros jogadores e conquiste vitórias.</p>
+
+ <div class="duel-grid">
+
+  <!-- CRIAR DUELO -->
+  <div class="duel-panel">
+   <h3 data-i18n="createDuel">🎯 Criar desafio</h3>
+
+   <form class="duel-form" id="duelForm">
+
+    <label>
+     <span data-i18n="opponent">Escolha seu adversário</span>
+     <select id="duelOpponent" required>
+      <option value="" data-i18n="selectPlayer">Selecione um jogador...</option>
+     </select>
+    </label>
+
+    <label>
+     <span data-i18n="chooseGame">Escolha o jogo</span>
+     <select id="duelGame">
+      <option>Chess Clash</option>
+      <option>Neon Rush</option>
+      <option>Mind Arena</option>
+     </select>
+    </label>
+
+    <button type="submit" data-i18n="sendChallenge">Enviar desafio</button>
+
+   </form>
+
+   <p class="duel-note" data-i18n="localNote">
+    Os desafios são armazenados localmente neste navegador.
+   </p>
+   <p class="duel-note" style="color:#ffcc80">DEMO: contas, sessões, XP e resultados ficam neste navegador e podem ser alterados. Não use senhas reais.</p>
+  </div>
+
+  <!-- CONVITES RECEBIDOS -->
+  <div class="duel-panel">
+   <h3 data-i18n="incoming">📨 Convites recebidos</h3>
+   <div id="duelIncoming" class="duel-empty">Entre na sua conta.</div>
+  </div>
+
+  <!-- CONVITES ENVIADOS -->
+  <div class="duel-panel">
+   <h3 data-i18n="outgoing">📤 Convites enviados</h3>
+   <div id="duelOutgoing" class="duel-empty">Nenhum convite enviado.</div>
+  </div>
+
+  <!-- DUELOS ATIVOS -->
+  <div class="duel-panel">
+   <h3 data-i18n="activeDuels">🔥 Duelos ativos</h3>
+   <div id="duelActive" class="duel-empty">Nenhum duelo ativo.</div>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div class="duel-panel">
+   <h3 data-i18n="duelHistory">📜 Histórico de duelos</h3>
+   <div id="duelHistory" class="duel-empty">Nenhuma partida concluída.</div>
+  </div>
+
+  <!-- ESTATÍSTICAS -->
+  <div class="duel-panel">
+   <h3 data-i18n="duelStatistics">📊 Estatísticas</h3>
+
+   <div id="duelStats" class="duel-stats">
+    <div class="duel-stat"><b>0</b><small data-i18n="duels">Duelos</small></div>
+    <div class="duel-stat"><b>0</b><small data-i18n="wins">Vitórias</small></div>
+    <div class="duel-stat"><b>0</b><small data-i18n="losses">Derrotas</small></div>
+    <div class="duel-stat"><b>0</b><small data-i18n="draws">Empates</small></div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ RIVAL © 2026 — <span data-i18n="footer">COMPETE. WIN. REPEAT.</span>
+</footer>
+
+<!-- LOGIN -->
+
+<div class="modal" id="authModal">
+ <div class="modal-content">
+
+  <button class="close" data-action="close-auth">X</button>
+
+  <h2 id="authTitle">Entrar</h2>
+
+  <form id="authForm">
+
+   <div id="nameField" class="hidden">
+    <label data-i18n="username">Nome de jogador</label>
+    <input id="username" maxlength="20">
+   </div>
+
+   <label data-i18n="email">E-mail</label>
+   <input id="email" type="email" required>
+
+   <label data-i18n="password">Senha</label>
+   <input id="password" type="password" minlength="8" required>
+
+   <button type="submit" id="authSubmit">Entrar</button>
+
+  </form>
+
+  <p id="switchText"></p>
+  <button data-action="switch-auth" id="switchBtn">Criar conta</button>
+
+ </div>
+</div>
+
+<!-- PERFIL -->
+
+<div class="modal" id="profileModal">
+ <div class="modal-content">
+
+  <button class="close" data-action="close-profile">X</button>
+
+  <div class="profile-top">
+
+   <img id="profileAvatar" class="avatar" alt="Profile">
+
+   <h2 id="profileName">Jogador</h2>
+   <small id="profileEmail"></small>
+   <p id="profileBio"></p>
+
+   <p>
+    <b data-i18n="favorites">Jogos favoritos</b>:
+    <span id="profileGames">-</span>
+   </p>
+
+  </div>
+
+  <section>
+   <h3 data-i18n="stats">Estatísticas</h3>
+
+   <div class="grid">
+
+    <div class="card">
+     <div class="stat" id="duels">0</div>
+     <small data-i18n="duels">Duelos</small>
+    </div>
+
+    <div class="card">
+     <div class="stat" id="wins">0</div>
+     <small data-i18n="wins">Vitórias</small>
+    </div>
+
+    <div class="card">
+     <div class="stat" id="losses">0</div>
+     <small data-i18n="losses">Derrotas</small>
+    </div>
+
+    <div class="card">
+     <div class="stat" id="draws">0</div>
+     <small data-i18n="draws">Empates</small>
+    </div>
+
+    <div class="card">
+     <div class="stat" id="winrate">0%</div>
+     <small data-i18n="winrate">Taxa de vitória</small>
+    </div>
+
+   </div>
+
+   <p>
+    XP: <b id="xp">0</b> |
+    <span data-i18n="level">Nível</span>:
+    <b id="level">1</b>
+   </p>
+
+  </section>
+
+  <section>
+   <h3 data-i18n="editProfile">Editar perfil</h3>
+
+   <label data-i18n="name">Nome</label>
+   <input id="editName" maxlength="20">
+
+   <label data-i18n="photo">Foto de perfil</label>
+   <input id="editPhoto" type="file" accept="image/*">
+
+   <label data-i18n="favorites">Jogos favoritos</label>
+   <input id="editGames">
+
+   <label data-i18n="bio">Biografia</label>
+   <textarea id="editBio" maxlength="160"></textarea>
+
+   <button data-action="save-profile" data-i18n="save">Salvar alterações</button>
+
+  </section>
+
+  <button data-action="logout" style="background:#a33;margin-top:20px" data-i18n="logout">Sair da conta</button>
+
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// Ações da interface sem atributos onclick inline.
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  switch (button.dataset.action) {
+    case "login": openAuth("login"); break;
+    case "register": openAuth("register"); break;
+    case "profile": openProfile(); break;
+    case "play": play(button.dataset.game || ""); break;
+    case "coming-soon": notify("comingSoon"); break;
+    case "close-auth": closeAuth(); break;
+    case "switch-auth": switchAuth(); break;
+    case "close-profile": closeProfile(); break;
+    case "save-profile": saveProfile(); break;
+    case "logout": logout(); break;
+    case "respond-duel": respondDuel(button.dataset.duelId, button.dataset.response); break;
+    case "finish-duel": finishDuel(button.dataset.duelId, button.dataset.winner); break;
+  }
+});
+
+// =====================================
+// SISTEMA DE IDIOMAS
+// =====================================
+
+const translations={
+
+pt:{
+home:"Início",games:"Jogos",ranking:"Ranking",tournaments:"Torneios",
+login:"Entrar",register:"Cadastrar",profile:"Meu perfil",
+hero:"PROVE YOUR SKILL.",
+description:"Entre na competição, enfrente jogadores e conquiste seu lugar no ranking.",
+start:"COMEÇAR AGORA",
+chessDescription:"Desafie jogadores no xadrez.",
+neonDescription:"Teste sua velocidade e habilidade.",
+mindDescription:"Mostre sua inteligência.",play:"Jogar",
+demoRanking:"Ranking demonstrativo.",
+openDescription:"Competição aberta para todos.",
+duelDescription:"Desafios individuais.",participate:"Participar",
+footer:"COMPETE. WIN. REPEAT.",
+username:"Nome de jogador",email:"E-mail",password:"Senha",
+createAccount:"Criar conta",alreadyAccount:"Já tenho conta",
+stats:"Estatísticas",duels:"Duelos",wins:"Vitórias",
+losses:"Derrotas",draws:"Empates",winrate:"Taxa de vitória",
+level:"Nível",editProfile:"Editar perfil",name:"Nome",
+photo:"Foto de perfil",favorites:"Jogos favoritos",
+bio:"Biografia",save:"Salvar alterações",logout:"Sair da conta",
+welcome:"Bem-vindo ao RIVAL!",saved:"Perfil atualizado!",
+wrong:"Dados incorretos.",used:"E-mail ou nome já cadastrado.",
+short:"Nome muito curto.",comingSoon:"Disponível em breve!",
+photoTooBig:"Use PNG, JPG, WEBP ou GIF de até 500 KB.",
+needLogin:"Entre na sua conta primeiro.",
+
+duelNav:"Duelos",
+duelTitle:"⚔️ ARENA DE DUELOS",
+duelSubtitle:"Desafie outros jogadores e conquiste vitórias.",
+createDuel:"🎯 Criar desafio",
+opponent:"Escolha seu adversário",
+selectPlayer:"Selecione um jogador...",
+chooseGame:"Escolha o jogo",
+sendChallenge:"Enviar desafio",
+localNote:"Os desafios são armazenados localmente neste navegador.",
+incoming:"📨 Convites recebidos",
+outgoing:"📤 Convites enviados",
+activeDuels:"🔥 Duelos ativos",
+duelHistory:"📜 Histórico de duelos",
+duelStatistics:"📊 Estatísticas",
+noIncoming:"Nenhum convite recebido.",
+noOutgoing:"Nenhum convite enviado.",
+noActive:"Nenhum duelo ativo.",
+noHistory:"Nenhuma partida concluída.",
+accept:"Aceitar",
+decline:"Recusar",
+challengeSent:"Desafio enviado para",
+challengeAccepted:"Desafio aceito!",
+challengeDeclined:"Desafio recusado.",
+challengeReceived:"desafiou você",
+pending:"Aguardando resposta",
+inProgress:"Em andamento",
+victory:"Vitória",
+defeat:"Derrota",
+draw:"Empate",
+winner:"Vencedor",
+finishDuel:"Registrar resultado",
+winnerFrom:"Vitória de",
+winnerTo:"Vitória de",
+confirmResult:"Deseja confirmar este resultado?",
+resultSaved:"Resultado registrado!",
+xpReward:"Você recebeu 25 XP!",
+alreadyPending:"Já existe um convite pendente entre esses jogadores.",
+invalidOpponent:"Escolha um adversário válido.",
+duelLogin:"Entre na sua conta para desafiar alguém.",
+noOtherPlayers:"Não há outros jogadores cadastrados.",
+resultWarning:"O resultado será definitivo.",
+cancel:"Cancelar", storageError:"Não foi possível salvar. O armazenamento do navegador pode estar cheio."
+},
+
+en:{
+home:"Home",games:"Games",ranking:"Leaderboard",tournaments:"Tournaments",
+login:"Login",register:"Register",profile:"My profile",
+hero:"PROVE YOUR SKILL.",
+description:"Join the competition, challenge players and climb the leaderboard.",
+start:"GET STARTED",
+chessDescription:"Challenge players at chess.",
+neonDescription:"Test your speed and skills.",
+mindDescription:"Show your intelligence.",play:"Play",
+demoRanking:"Demo leaderboard.",
+openDescription:"Open competition for everyone.",
+duelDescription:"Individual challenges.",participate:"Join",
+footer:"COMPETE. WIN. REPEAT.",
+username:"Player name",email:"Email",password:"Password",
+createAccount:"Create account",alreadyAccount:"I already have an account",
+stats:"Statistics",duels:"Matches",wins:"Wins",
+losses:"Losses",draws:"Draws",winrate:"Win rate",
+level:"Level",editProfile:"Edit profile",name:"Name",
+photo:"Profile picture",favorites:"Favorite games",
+bio:"Biography",save:"Save changes",logout:"Log out",
+welcome:"Welcome to RIVAL!",saved:"Profile updated!",
+wrong:"Incorrect login details.",used:"Email or username already registered.",
+short:"Name is too short.",comingSoon:"Coming soon!",
+photoTooBig:"Use PNG, JPG, WEBP or GIF up to 500 KB.",
+needLogin:"Please log in first.",
+
+duelNav:"Duels",
+duelTitle:"⚔️ DUEL ARENA",
+duelSubtitle:"Challenge other players and earn victories.",
+createDuel:"🎯 Create challenge",
+opponent:"Choose your opponent",
+selectPlayer:"Select a player...",
+chooseGame:"Choose a game",
+sendChallenge:"Send challenge",
+localNote:"Challenges are saved locally in this browser.",
+incoming:"📨 Incoming challenges",
+outgoing:"📤 Sent challenges",
+activeDuels:"🔥 Active duels",
+duelHistory:"📜 Duel history",
+duelStatistics:"📊 Statistics",
+noIncoming:"No incoming challenges.",
+noOutgoing:"No sent challenges.",
+noActive:"No active duels.",
+noHistory:"No completed matches.",
+accept:"Accept",
+decline:"Decline",
+challengeSent:"Challenge sent to",
+challengeAccepted:"Challenge accepted!",
+challengeDeclined:"Challenge declined.",
+challengeReceived:"challenged you",
+pending:"Waiting for response",
+inProgress:"In progress",
+victory:"Victory",
+defeat:"Defeat",
+draw:"Draw",
+winner:"Winner",
+finishDuel:"Register result",
+winnerFrom:"Victory for",
+winnerTo:"Victory for",
+confirmResult:"Do you want to confirm this result?",
+resultSaved:"Result registered!",
+xpReward:"You received 25 XP!",
+alreadyPending:"There is already a pending challenge between these players.",
+invalidOpponent:"Choose a valid opponent.",
+duelLogin:"Log in to challenge someone.",
+noOtherPlayers:"There are no other registered players.",
+resultWarning:"The result will be final.",
+cancel:"Cancel", storageError:"Could not save. Browser storage may be full."
+},
+
+es:{
+home:"Inicio",games:"Juegos",ranking:"Clasificación",tournaments:"Torneos",
+login:"Entrar",register:"Registrarse",profile:"Mi perfil",
+hero:"DEMUESTRA TU HABILIDAD.",
+description:"Entra en la competición, desafía jugadores y sube en la clasificación.",
+start:"COMENZAR",
+chessDescription:"Desafía jugadores al ajedrez.",
+neonDescription:"Pon a prueba tu velocidad y habilidad.",
+mindDescription:"Demuestra tu inteligencia.",play:"Jugar",
+demoRanking:"Clasificación de demostración.",
+openDescription:"Competición abierta para todos.",
+duelDescription:"Desafíos individuales.",participate:"Participar",
+footer:"COMPITE. GANA. REPITE.",
+username:"Nombre de jugador",email:"Correo electrónico",password:"Contraseña",
+createAccount:"Crear cuenta",alreadyAccount:"Ya tengo una cuenta",
+stats:"Estadísticas",duels:"Partidas",wins:"Victorias",
+losses:"Derrotas",draws:"Empates",winrate:"Porcentaje de victorias",
+level:"Nivel",editProfile:"Editar perfil",name:"Nombre",
+photo:"Foto de perfil",favorites:"Juegos favoritos",
+bio:"Biografía",save:"Guardar cambios",logout:"Cerrar sesión",
+welcome:"¡Bienvenido a RIVAL!",saved:"¡Perfil actualizado!",
+wrong:"Datos incorrectos.",used:"Correo o nombre ya registrado.",
+short:"Nombre demasiado corto.",comingSoon:"¡Próximamente!",
+photoTooBig:"Usa PNG, JPG, WEBP o GIF de hasta 500 KB.",
+needLogin:"Primero inicia sesión.",
+
+duelNav:"Duelos",
+duelTitle:"⚔️ ARENA DE DUELOS",
+duelSubtitle:"Desafía a otros jugadores y consigue victorias.",
+createDuel:"🎯 Crear desafío",
+opponent:"Elige tu rival",
+selectPlayer:"Selecciona un jugador...",
+chooseGame:"Elige un juego",
+sendChallenge:"Enviar desafío",
+localNote:"Los desafíos se guardan localmente en este navegador.",
+incoming:"📨 Invitaciones recibidas",
+outgoing:"📤 Invitaciones enviadas",
+activeDuels:"🔥 Duelos activos",
+duelHistory:"📜 Historial de duelos",
+duelStatistics:"📊 Estadísticas",
+noIncoming:"No hay invitaciones recibidas.",
+noOutgoing:"No hay invitaciones enviadas.",
+noActive:"No hay duelos activos.",
+noHistory:"No hay partidas terminadas.",
+accept:"Aceptar",
+decline:"Rechazar",
+challengeSent:"Desafío enviado a",
+challengeAccepted:"¡Desafío aceptado!",
+challengeDeclined:"Desafío rechazado.",
+challengeReceived:"te ha desafiado",
+pending:"Esperando respuesta",
+inProgress:"En curso",
+victory:"Victoria",
+defeat:"Derrota",
+draw:"Empate",
+winner:"Ganador",
+finishDuel:"Registrar resultado",
+winnerFrom:"Victoria de",
+winnerTo:"Victoria de",
+confirmResult:"¿Quieres confirmar este resultado?",
+resultSaved:"¡Resultado registrado!",
+xpReward:"¡Has recibido 25 XP!",
+alreadyPending:"Ya existe un desafío pendiente entre estos jugadores.",
+invalidOpponent:"Elige un rival válido.",
+duelLogin:"Inicia sesión para desafiar a alguien.",
+noOtherPlayers:"No hay otros jugadores registrados.",
+resultWarning:"El resultado será definitivo.",
+cancel:"Cancelar", storageError:"Não foi possível salvar. O armazenamento do navegador pode estar cheio."
+},
+
+fr:{
+home:"Accueil",games:"Jeux",ranking:"Classement",tournaments:"Tournois",
+login:"Connexion",register:"S'inscrire",profile:"Mon profil",
+hero:"PROUVE TON TALENT.",
+description:"Entre dans la compétition et grimpe dans le classement.",
+start:"COMMENCER",
+chessDescription:"Défie des joueurs aux échecs.",
+neonDescription:"Teste ta vitesse et tes compétences.",
+mindDescription:"Montre ton intelligence.",play:"Jouer",
+demoRanking:"Classement de démonstration.",
+openDescription:"Compétition ouverte à tous.",
+duelDescription:"Défis individuels.",participate:"Participer",
+footer:"COMPÉTITION. VICTOIRE. RECOMMENCER.",
+username:"Nom du joueur",email:"E-mail",password:"Mot de passe",
+createAccount:"Créer un compte",alreadyAccount:"J'ai déjà un compte",
+stats:"Statistiques",duels:"Matchs",wins:"Victoires",
+losses:"Défaites",draws:"Égalités",winrate:"Taux de victoire",
+level:"Niveau",editProfile:"Modifier le profil",name:"Nom",
+photo:"Photo de profil",favorites:"Jeux favoris",
+bio:"Biographie",save:"Enregistrer",logout:"Déconnexion",
+welcome:"Bienvenue sur RIVAL !",saved:"Profil mis à jour !",
+wrong:"Informations incorrectes.",used:"E-mail ou nom déjà utilisé.",
+short:"Nom trop court.",comingSoon:"Bientôt disponible !",
+photoTooBig:"Utilisez PNG, JPG, WEBP ou GIF jusqu'à 500 Ko.",
+needLogin:"Connecte-toi d'abord.",
+
+duelNav:"Duels",
+duelTitle:"⚔️ ARÈNE DE DUELS",
+duelSubtitle:"Défie d'autres joueurs et remporte des victoires.",
+createDuel:"🎯 Créer un défi",
+opponent:"Choisis ton adversaire",
+selectPlayer:"Choisir un joueur...",
+chooseGame:"Choisir un jeu",
+sendChallenge:"Envoyer le défi",
+localNote:"Les défis sont enregistrés localement dans ce navigateur.",
+incoming:"📨 Défis reçus",
+outgoing:"📤 Défis envoyés",
+activeDuels:"🔥 Duels actifs",
+duelHistory:"📜 Historique des duels",
+duelStatistics:"📊 Statistiques",
+noIncoming:"Aucun défi reçu.",
+noOutgoing:"Aucun défi envoyé.",
+noActive:"Aucun duel actif.",
+noHistory:"Aucun match terminé.",
+accept:"Accepter",
+decline:"Refuser",
+challengeSent:"Défi envoyé à",
+challengeAccepted:"Défi accepté !",
+challengeDeclined:"Défi refusé.",
+challengeReceived:"t'a défié",
+pending:"En attente de réponse",
+inProgress:"En cours",
+victory:"Victoire",
+defeat:"Défaite",
+draw:"Égalité",
+winner:"Gagnant",
+finishDuel:"Enregistrer le résultat",
+winnerFrom:"Victoire de",
+winnerTo:"Victoire de",
+confirmResult:"Confirmer ce résultat ?",
+resultSaved:"Résultat enregistré !",
+xpReward:"Tu as reçu 25 XP !",
+alreadyPending:"Un défi est déjà en attente entre ces joueurs.",
+invalidOpponent:"Choisis un adversaire valide.",
+duelLogin:"Connecte-toi pour défier quelqu'un.",
+noOtherPlayers:"Aucun autre joueur inscrit.",
+resultWarning:"Le résultat sera définitif.",
+cancel:"Annuler"
+},
+
+de:{
+home:"Startseite",games:"Spiele",ranking:"Rangliste",tournaments:"Turniere",
+login:"Anmelden",register:"Registrieren",profile:"Mein Profil",
+hero:"ZEIG DEIN KÖNNEN.",
+description:"Nimm am Wettbewerb teil und steige in der Rangliste auf.",
+start:"JETZT STARTEN",
+chessDescription:"Fordere Spieler im Schach heraus.",
+neonDescription:"Teste deine Geschwindigkeit und Fähigkeiten.",
+mindDescription:"Zeige deine Intelligenz.",play:"Spielen",
+demoRanking:"Beispiel-Rangliste.",
+openDescription:"Offener Wettbewerb für alle.",
+duelDescription:"Einzelherausforderungen.",participate:"Teilnehmen",
+footer:"SPIELEN. GEWINNEN. WIEDERHOLEN.",
+username:"Spielername",email:"E-Mail",password:"Passwort",
+createAccount:"Konto erstellen",alreadyAccount:"Ich habe bereits ein Konto",
+stats:"Statistiken",duels:"Spiele",wins:"Siege",
+losses:"Niederlagen",draws:"Unentschieden",winrate:"Siegquote",
+level:"Level",editProfile:"Profil bearbeiten",name:"Name",
+photo:"Profilbild",favorites:"Lieblingsspiele",
+bio:"Biografie",save:"Änderungen speichern",logout:"Abmelden",
+welcome:"Willkommen bei RIVAL!",saved:"Profil aktualisiert!",
+wrong:"Falsche Anmeldedaten.",used:"E-Mail oder Name bereits vergeben.",
+short:"Name ist zu kurz.",comingSoon:"Demnächst verfügbar!",
+photoTooBig:"PNG, JPG, WEBP oder GIF bis 500 KB verwenden.",
+needLogin:"Bitte melde dich zuerst an.",
+
+duelNav:"Duelle",
+duelTitle:"⚔️ DUELL-ARENA",
+duelSubtitle:"Fordere andere Spieler heraus und gewinne.",
+createDuel:"🎯 Herausforderung erstellen",
+opponent:"Wähle deinen Gegner",
+selectPlayer:"Spieler auswählen...",
+chooseGame:"Spiel auswählen",
+sendChallenge:"Herausforderung senden",
+localNote:"Herausforderungen werden lokal in diesem Browser gespeichert.",
+incoming:"📨 Eingehende Herausforderungen",
+outgoing:"📤 Gesendete Herausforderungen",
+activeDuels:"🔥 Aktive Duelle",
+duelHistory:"📜 Duellverlauf",
+duelStatistics:"📊 Statistiken",
+noIncoming:"Keine eingehenden Herausforderungen.",
+noOutgoing:"Keine gesendeten Herausforderungen.",
+noActive:"Keine aktiven Duelle.",
+noHistory:"Keine abgeschlossenen Spiele.",
+accept:"Annehmen",
+decline:"Ablehnen",
+challengeSent:"Herausforderung gesendet an",
+challengeAccepted:"Herausforderung angenommen!",
+challengeDeclined:"Herausforderung abgelehnt.",
+challengeReceived:"hat dich herausgefordert",
+pending:"Warten auf Antwort",
+inProgress:"Im Gange",
+victory:"Sieg",
+defeat:"Niederlage",
+draw:"Unentschieden",
+winner:"Gewinner",
+finishDuel:"Ergebnis speichern",
+winnerFrom:"Sieg von",
+winnerTo:"Sieg von",
+confirmResult:"Möchtest du dieses Ergebnis bestätigen?",
+resultSaved:"Ergebnis gespeichert!",
+xpReward:"Du hast 25 XP erhalten!",
+alreadyPending:"Zwischen diesen Spielern gibt es bereits eine offene Herausforderung.",
+invalidOpponent:"Wähle einen gültigen Gegner.",
+duelLogin:"Melde dich an, um jemanden herauszufordern.",
+noOtherPlayers:"Keine anderen Spieler registriert.",
+resultWarning:"Das Ergebnis ist endgültig.",
+cancel:"Abbrechen"
+}
+
+};
+
+let currentLanguage="pt";
+try {
+  const savedLanguage=localStorage.getItem("rival_language");
+  if (["pt","en","es","fr","de"].includes(savedLanguage)) currentLanguage=savedLanguage;
+} catch {}
+let authMode="login";
+let currentPhoto="";
+
+function t(key){
+return translations[currentLanguage]?.[key]||translations.pt[key]||key;
+}
+
+function applyLanguage(){
+document.documentElement.lang=currentLanguage==="pt"?"pt-BR":currentLanguage;
+$("languageSelect").value=currentLanguage;
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.dataset.i18n;
+element.textContent=t(key);
+});
+
+updateAuthText();
+
+if(typeof renderDuels==="function")renderDuels();
+}
+
+function changeLanguage(language){
+if(!translations[language])language="pt";
+
+currentLanguage=language;
+try { localStorage.setItem("rival_language",language); }
+catch (error) { console.warn("Não foi possível salvar o idioma.", error); }
+
+applyLanguage();
+
+if($("profileModal").style.display==="flex"){
+openProfile();
+}
+}
+
+$("languageSelect").addEventListener("change",e=>{
+changeLanguage(e.target.value);
+});
+
+// =====================================
+// SISTEMA DE CONTAS
+// =====================================
+
+function getUsers(){
+try {
+  const parsed = JSON.parse(localStorage.getItem("rival_accounts_v1") || "{}");
+  return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+} catch { return {}; }
+}
+
+function saveUsers(users){
+try {
+  localStorage.setItem("rival_accounts_v1", JSON.stringify(users));
+  return true;
+} catch (error) {
+  console.error("Falha ao salvar contas:", error);
+  notify("storageError");
+  return false;
+}
+}
+
+function activeUser(){
+try {
+  const id=localStorage.getItem("rival_session");
+  return id && getUsers()[id] ? id : null;
+} catch { return null; }
+}
+
+function updateHeader(){
+const logged=!!activeUser();
+
+$("loginBtn").classList.toggle("hidden",logged);
+$("registerBtn").classList.toggle("hidden",logged);
+$("profileBtn").classList.toggle("hidden",!logged);
+
+if(typeof renderDuels==="function")renderDuels();
+}
+
+function openAuth(mode){
+authMode=mode;
+$("authModal").style.display="flex";
+$("nameField").classList.toggle("hidden",mode==="login");
+$("username").required=mode==="register";
+updateAuthText();
+}
+
+function updateAuthText(){
+$("authTitle").textContent=authMode==="login"?t("login"):t("createAccount");
+$("authSubmit").textContent=authMode==="login"?t("login"):t("register");
+$("switchBtn").textContent=authMode==="login"?t("createAccount"):t("alreadyAccount");
+}
+
+function switchAuth(){
+openAuth(authMode==="login"?"register":"login");
+}
+
+function closeAuth(){
+$("authModal").style.display="none";
+}
+
+async function hashPassword(password){
+if(!crypto.subtle)throw new Error("Web Crypto indisponível. Abra o arquivo em um navegador compatível.");
+
+const data=new TextEncoder().encode(password);
+const hash=await crypto.subtle.digest("SHA-256",data);
+
+return Array.from(new Uint8Array(hash))
+.map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+$("authForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const email=$("email").value.trim().toLowerCase();
+const password=$("password").value;
+const users=getUsers();
+
+if (password.length < 8) {
+  $("password").setCustomValidity("A senha deve ter pelo menos 8 caracteres.");
+  $("password").reportValidity();
+  $("password").setCustomValidity("");
+  return;
+}
+
+try{
+const hash=await hashPassword(password);
+
+if(authMode==="register"){
+
+const username=$("username").value.trim();
+
+if(username.length<3)return notify("short");
+
+if(Object.values(users).some(u=>
+u.email===email||u.username.toLowerCase()===username.toLowerCase()
+))return notify("used");
+
+const id=crypto.randomUUID();
+
+users[id]={
+username,email,passwordHash:hash,
+photo:"",games:"",bio:"",
+duels:0,wins:0,losses:0,draws:0,xp:0,
+createdAt:Date.now()
+};
+
+if (!saveUsers(users)) return;
+localStorage.setItem("rival_session",id);
+
+}else{
+
+const entry=Object.entries(users).find(([id,u])=>
+(u.email===email||u.username.toLowerCase()===email)&&
+u.passwordHash===hash
+);
+
+if(!entry)return notify("wrong");
+
+localStorage.setItem("rival_session",entry[0]);
+}
+
+closeAuth();
+updateHeader();
+notify("welcome");
+
+}catch(error){
+alert(error.message);
+}
+});
+
+// =====================================
+// PERFIL
+// =====================================
+
+function openProfile(){
+const id=activeUser();
+
+if(!id)return openAuth("login");
+
+const u=getUsers()[id];
+
+$("profileName").textContent=u.username;
+$("profileEmail").textContent=u.email;
+$("profileBio").textContent=u.bio||"";
+$("profileGames").textContent=u.games||"-";
+$("profileAvatar").src=u.photo||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"%3E%3Crect width="150" height="150" rx="75" fill="%2335234c"/%3E%3Ctext x="75" y="98" font-size="72" text-anchor="middle" fill="white" font-family="Arial"%3ER%3C/text%3E%3C/svg%3E';
+
+$("editName").value=u.username;
+$("editGames").value=u.games||"";
+$("editBio").value=u.bio||"";
+
+$("duels").textContent=u.duels||0;
+$("wins").textContent=u.wins||0;
+$("losses").textContent=u.losses||0;
+$("draws").textContent=u.draws||0;
+
+$("winrate").textContent=
+(u.duels?Math.round(u.wins/u.duels*100):0)+"%";
+
+$("xp").textContent=u.xp||0;
+$("level").textContent=Math.floor((u.xp||0)/500)+1;
+
+$("profileModal").style.display="flex";
+}
+
+function closeProfile(){
+$("profileModal").style.display="none";
+}
+
+$("editPhoto").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+
+if (!file.type || !["image/png","image/jpeg","image/webp","image/gif"].includes(file.type) || file.size > 500*1024) {
+  notify("photoTooBig");
+  e.target.value="";
+  return;
+}
+
+const reader=new FileReader();
+reader.onload=()=>{
+  if (typeof reader.result !== "string" || !reader.result.startsWith("data:image/")) {
+    notify("photoTooBig");
+    return;
+  }
+  currentPhoto=reader.result;
+  $("profileAvatar").src=currentPhoto;
+};
+reader.onerror=()=>notify("photoTooBig");
+reader.readAsDataURL(file);
+});
+
+function saveProfile(){
+const id=activeUser();
+if(!id)return;
+
+const users=getUsers();
+const u=users[id];
+const name=$("editName").value.trim();
+
+if(name.length<3)return notify("short");
+
+if(Object.entries(users).some(([otherId,x])=>
+otherId!==id&&x.username.toLowerCase()===name.toLowerCase()
+))return notify("used");
+
+u.username=name;
+u.games=$("editGames").value.trim();
+u.bio=$("editBio").value.trim();
+
+if(currentPhoto)u.photo=currentPhoto;
+
+if (!saveUsers(users)) return;
+
+currentPhoto="";
+$("editPhoto").value="";
+
+notify("saved");
+openProfile();
+}
+
+function logout(){
+localStorage.removeItem("rival_session");
+closeProfile();
+updateHeader();
+}
+
+function play(game){
+if(!activeUser())return openAuth("login");
+notify("comingSoon");
+}
+
+// =====================================
+// SISTEMA DE DUELOS
+// =====================================
+
+const DUELS_KEY="rival_duels_v1";
+
+function getDuels(){
+try {
+  const parsed = JSON.parse(localStorage.getItem(DUELS_KEY) || "[]");
+  return Array.isArray(parsed) ? parsed.filter(d => d && typeof d === "object") : [];
+} catch { return []; }
+}
+
+function saveDuels(duels){
+try {
+  localStorage.setItem(DUELS_KEY, JSON.stringify(duels));
+  return true;
+} catch (error) {
+  console.error("Falha ao salvar duelos:", error);
+  notify("storageError");
+  return false;
+}
+}
+
+function ensureStats(user){
+user.duels=Number(user.duels)||0;
+user.wins=Number(user.wins)||0;
+user.losses=Number(user.losses)||0;
+user.draws=Number(user.draws)||0;
+user.xp=Number(user.xp)||0;
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function duelName(id,users){
+return users[id]?.username||"Jogador removido";
+}
+
+function renderDuels(){
+
+const select=$("duelOpponent");
+if(!select)return;
+
+const users=getUsers();
+const duels=getDuels();
+const me=activeUser();
+
+const previous=select.value;
+
+select.innerHTML="";
+
+const defaultOption=document.createElement("option");
+defaultOption.value="";
+defaultOption.textContent=t("selectPlayer");
+select.appendChild(defaultOption);
+
+Object.entries(users).forEach(([id,user])=>{
+
+if(id===me)return;
+
+const option=document.createElement("option");
+option.value=id;
+option.textContent=user.username;
+
+select.appendChild(option);
+});
+
+if([...select.options].some(o=>o.value===previous)){
+select.value=previous;
+}
+
+const incoming=$("duelIncoming");
+const outgoing=$("duelOutgoing");
+const active=$("duelActive");
+const history=$("duelHistory");
+const stats=$("duelStats");
+
+if(!me){
+
+incoming.innerHTML=`<div class="duel-empty">${t("duelLogin")}</div>`;
+outgoing.innerHTML=`<div class="duel-empty">${t("duelLogin")}</div>`;
+active.innerHTML=`<div class="duel-empty">${t("duelLogin")}</div>`;
+history.innerHTML=`<div class="duel-empty">${t("duelLogin")}</div>`;
+
+stats.innerHTML=`
+<div class="duel-stat"><b>0</b><small>${t("duels")}</small></div>
+<div class="duel-stat"><b>0</b><small>${t("wins")}</small></div>
+<div class="duel-stat"><b>0</b><small>${t("losses")}</small></div>
+<div class="duel-stat"><b>0</b><small>${t("draws")}</small></div>
+`;
+
+return;
+}
+
+const name=id=>duelName(id,users);
+const mine=d=>d.from===me||d.to===me;
+
+const received=duels.filter(d=>
+d.to===me&&d.status==="pending"
+);
+
+const sent=duels.filter(d=>
+d.from===me&&d.status==="pending"
+);
+
+const running=duels.filter(d=>
+mine(d)&&d.status==="accepted"
+);
+
+const completed=duels.filter(d=>
+mine(d)&&["finished","declined"].includes(d.status)
+).slice().reverse().slice(0,20);
+
+// CONVITES RECEBIDOS
+
+incoming.innerHTML=received.length?received.map(d=>`
+<div class="duel-item">
+
+<span class="duel-tag">${t("pending")}</span>
+
+<strong>${escapeHTML(name(d.from))} ${t("challengeReceived")}</strong>
+
+<p>${escapeHTML(d.game)}</p>
+
+<div class="duel-actions">
+
+<button data-action="respond-duel" data-duel-id="${escapeHTML(d.id)}" data-response="accepted">
+${t("accept")}
+</button>
+
+<button data-action="respond-duel" data-duel-id="${escapeHTML(d.id)}" data-response="declined" style="background:#963c4c">
+${t("decline")}
+</button>
+
+</div>
+</div>
+`).join(""):`<div class="duel-empty">${t("noIncoming")}</div>`;
+
+// CONVITES ENVIADOS
+
+outgoing.innerHTML=sent.length?sent.map(d=>`
+<div class="duel-item">
+
+<span class="duel-tag">${t("pending")}</span>
+
+<strong>${escapeHTML(name(d.to))}</strong>
+
+<p>${escapeHTML(d.game)}</p>
+
+</div>
+`).join(""):`<div class="duel-empty">${t("noOutgoing")}</div>`;
+
+// DUELOS ATIVOS
+
+active.innerHTML=running.length?running.map(d=>`
+<div class="duel-item">
+
+<span class="duel-tag">${t("inProgress")}</span>
+
+<strong>${escapeHTML(name(d.from))} × ${escapeHTML(name(d.to))}</strong>
+
+<p>${escapeHTML(d.game)}</p>
+
+<p class="duel-note">${t("resultWarning")}</p>
+
+<div class="duel-actions">
+
+<button data-action="finish-duel" data-duel-id="${escapeHTML(d.id)}" data-winner="${escapeHTML(d.from)}">
+${t("winnerFrom")} ${escapeHTML(name(d.from))}
+</button>
+
+<button data-action="finish-duel" data-duel-id="${escapeHTML(d.id)}" data-winner="${escapeHTML(d.to)}">
+${t("winnerTo")} ${escapeHTML(name(d.to))}
+</button>
+
+<button data-action="finish-duel" data-duel-id="${escapeHTML(d.id)}" data-winner="draw" style="background:#55456d">
+${t("draw")}
+</button>
+
+</div>
+</div>
+`).join(""):`<div class="duel-empty">${t("noActive")}</div>`;
+
+// HISTÓRICO
+
+history.innerHTML=completed.length?completed.map(d=>{
+
+let result=t("challengeDeclined");
+
+if(d.status==="finished"){
+
+if(d.winner==="draw"){
+result=t("draw");
+}else if(d.winner===me){
+result=t("victory");
+}else{
+result=t("defeat");
+}
+
+}
+
+return `
+<div class="duel-item">
+
+<strong>${escapeHTML(name(d.from))} × ${escapeHTML(name(d.to))}</strong>
+
+<p>${escapeHTML(d.game)}</p>
+
+<span class="duel-result">${result}</span>
+
+</div>
+`;
+
+}).join(""):`<div class="duel-empty">${t("noHistory")}</div>`;
+
+// ESTATÍSTICAS
+
+const user=users[me];
+const safeStats = {
+  duels: Math.max(0, Number(user.duels) || 0),
+  wins: Math.max(0, Number(user.wins) || 0),
+  losses: Math.max(0, Number(user.losses) || 0),
+  draws: Math.max(0, Number(user.draws) || 0)
+};
+
+stats.innerHTML=`
+<div class="duel-stat">
+<b>${safeStats.duels}</b>
+<small>${t("duels")}</small>
+</div>
+
+<div class="duel-stat">
+<b>${safeStats.wins}</b>
+<small>${t("wins")}</small>
+</div>
+
+<div class="duel-stat">
+<b>${safeStats.losses}</b>
+<small>${t("losses")}</small>
+</div>
+
+<div class="duel-stat">
+<b>${safeStats.draws}</b>
+<small>${t("draws")}</small>
+</div>
+`;
+
+}
+
+// =====================================
+// ENVIAR DESAFIO
+// =====================================
+
+$("duelForm").addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const me=activeUser();
+
+if(!me){
+notify("duelLogin");
+openAuth("login");
+return;
+}
+
+const opponent=$("duelOpponent").value;
+const game=$("duelGame").value;
+const users=getUsers();
+
+if(!opponent||opponent===me||!users[opponent]){
+notify("invalidOpponent");
+return;
+}
+
+const duels=getDuels();
+
+const exists=duels.some(d=>
+d.status==="pending"&&
+(
+(d.from===me&&d.to===opponent)||
+(d.from===opponent&&d.to===me)
+)
+);
+
+if(exists){
+notify("alreadyPending");
+return;
+}
+
+duels.push({
+
+id:"duel_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+
+from:me,
+to:opponent,
+game:game,
+
+status:"pending",
+
+createdAt:new Date().toISOString()
+
+});
+
+if (!saveDuels(duels)) return;
+
+renderDuels();
+
+alert(t("challengeSent")+" "+users[opponent].username+"!");
+
+});
+
+// =====================================
+// ACEITAR OU RECUSAR
+// =====================================
+
+function respondDuel(id,response){
+
+const me=activeUser();
+const duels=getDuels();
+
+const duel=duels.find(d=>d.id===id);
+
+if(!me||!duel||duel.to!==me||duel.status!=="pending"){
+return;
+}
+
+if(response!=="accepted"&&response!=="declined")return;
+
+duel.status=response;
+
+if (!saveDuels(duels)) return;
+
+renderDuels();
+
+notify(response==="accepted"?"challengeAccepted":"challengeDeclined");
+
+}
+
+// =====================================
+// FINALIZAR DUELO
+// =====================================
+
+function finishDuel(id,winner){
+
+const me=activeUser();
+const duels=getDuels();
+const users=getUsers();
+
+const duel=duels.find(d=>d.id===id);
+
+if(!me||!duel||duel.status!=="accepted"){
+return;
+}
+
+// Apenas participantes podem registrar o resultado.
+if(duel.from!==me&&duel.to!==me){
+return;
+}
+
+if(winner!=="draw"&&winner!==duel.from&&winner!==duel.to){
+return;
+}
+
+if(!users[duel.from]||!users[duel.to]){
+return;
+}
+
+if(!confirm(t("confirmResult"))){
+return;
+}
+
+const player1=users[duel.from];
+const player2=users[duel.to];
+
+ensureStats(player1);
+ensureStats(player2);
+
+player1.duels++;
+player2.duels++;
+
+if(winner==="draw"){
+
+player1.draws++;
+player2.draws++;
+
+}else{
+
+const loser=winner===duel.from?duel.to:duel.from;
+
+users[winner].wins++;
+users[loser].losses++;
+
+users[winner].xp+=25;
+
+}
+
+duel.status="finished";
+duel.winner=winner;
+duel.finishedAt=new Date().toISOString();
+
+if (!saveUsers(users)) return;
+if (!saveDuels(duels)) return;
+
+renderDuels();
+
+if(winner!=="draw"&&winner===me){
+alert(t("resultSaved")+" "+t("xpReward"));
+}else{
+notify("resultSaved");
+}
+
+openProfileAfterDuel();
+
+}
+
+function openProfileAfterDuel(){
+if($("profileModal").style.display==="flex"){
+openProfile();
+}
+}
+
+// =====================================
+// MENSAGENS
+// =====================================
+
+function notify(key){
+alert(t(key));
+}
+
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
+
+$("languageSelect").value=currentLanguage;
+
+applyLanguage();
+updateHeader();
+renderDuels();
+
+</script>
+</body>
+</html>
