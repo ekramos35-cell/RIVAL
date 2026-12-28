@@ -1,0 +1,4 @@
+Contact: mailto:SEU-EMAIL-DE-CONTATO-AQUI
+Expires: 2027-12-28T23:59:00.000Z
+Preferred-Languages: pt-BR, en
+Policy: https://SEU-USUARIO.github.io/RIVAL/
